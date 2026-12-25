@@ -1,6 +1,6 @@
 [project]
 name = "reachy-mini-cli"
-version = "0.54.0"
+version = "0.55.0"
 description = "Agent and CLI for operating the Reachy Mini expressive robot — device setup, app management, and runtime ops."
 readme = "README.md"
 license = "MIT"
@@ -38,15 +38,17 @@ dependencies = ["numpy>=1.24", "harmonics-cli>=0.8", "events-cli>=0.9"]
 # `[daemon]` signals "I need the reachy-mini-daemon binary" and `[sdk]` signals "I need the
 # in-process SDK client" — both resolve to the same reachy-mini wheel.
 [project.optional-dependencies]
-# Pinned to the 1.9.x line so the in-process SDK client matches the
+# Pinned to the 1.16.x line so the in-process SDK client matches the
 # reachy-mini-daemon binary that ships in the same wheel: a client/daemon version
 # skew (e.g. installed SDK 1.7.3 vs daemon 1.9.0) emits a RuntimeWarning at client
 # open and silently breaks the camera media path (all-None frames). Keeping both
-# extras on the same 1.9.x wheel is what keeps client and daemon in lockstep. The
-# `<1.10` upper bound guards against the next minor's API changes re-introducing
-# the same skew class (the camera surface already moved once: 1.7 → 1.9).
-daemon = ["reachy-mini>=1.9.0,<1.10"]
-sdk = ["reachy-mini>=1.9.0,<1.10"]
+# extras on the same 1.16.x wheel is what keeps client and daemon in lockstep. The
+# `<1.17` upper bound guards against the next minor's API changes re-introducing
+# the same skew class (the camera surface already moved once: 1.7 → 1.9; the
+# 1.9 → 1.16 alignment was the operating unit's daemon upgrade, 2026-12-25 —
+# see the reachy-mini-app program log).
+daemon = ["reachy-mini>=1.16.0,<1.17"]
+sdk = ["reachy-mini>=1.16.0,<1.17"]
 # Generic compute-class extras — intentionally broad so they also serve future
 # features beyond wake detection.
 # [cpu] is the home for on-box openwakeword (lazy-loaded; openwakeword lacks a

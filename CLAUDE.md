@@ -163,7 +163,7 @@ contributor summary:
   by `media.camera is not None` — the real SDK ≥1.9 surface; the old
   `media_manager.camera`/`is_local_camera_available()` guess never existed) and
   `pat` reads `head_pose()` — both through that same one SDK client. On the
-  pinned SDK (`reachy-mini>=1.9.0,<1.10`), those camera frames arrive over
+  pinned SDK (`reachy-mini>=1.16.0,<1.17`), those camera frames arrive over
   **the daemon's local IPC endpoint** (`GStreamerCamera`, the LOCAL media
   backend) — the daemon always owns the physical camera, so it must be running
   for `vision` (and the runtime's face sense) to see anything.
