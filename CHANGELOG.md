@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/). This project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.55.0] - 2026-12-26
+
+### Changed
+
+- `[daemon]`/`[sdk]` extras now pin `reachy-mini>=1.16.0,<1.17` (was
+  `>=1.9.0,<1.10`): the operating unit — which runs this branch — has its
+  daemon upgraded 1.9.0 → 1.16.0 (2026-12-25), and the client/daemon lockstep
+  invariant requires the installable SDK range to cover the deployed daemon
+  line (the unit hit SDK 1.9.0 vs daemon 1.16.0 in reachy-runtime). Same skew
+  rationale as the 1.9.x pin (RuntimeWarning at client open; all-None camera
+  frames); the `<1.17` bound keeps guarding the next minor's API changes.
+  Port of main's PR #188 (0.54.0 → 0.55.0 arc) onto this branch.
+
 ## [0.54.0] - 2026-09-06
 
 The September-6 face/lock/camera arc — six issues, one PR
